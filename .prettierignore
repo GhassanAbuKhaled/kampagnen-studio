@@ -1,0 +1,4 @@
+# Workflow exports: n8n writes these files, keep its format.
+n8n/*.json
+# Markdown tables stay compact instead of padded to the widest cell.
+*.md
