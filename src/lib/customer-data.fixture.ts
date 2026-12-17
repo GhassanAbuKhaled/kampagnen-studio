@@ -1,7 +1,6 @@
-// Relative type imports only: the n8n tests and Node scripts read this file too, and they do not know the
-// app's path aliases. Type imports are erased, so Node never loads those modules.
-import type { CustomerData, Source } from './customer-data-schema.ts'
-import type { Decisions } from './customer-data.ts'
+// A relative type import only: the n8n tests and Node scripts read this file too, and they do not know
+// the app's path aliases. Type imports are erased, so Node never loads that module.
+import type { CustomerData, Decisions, Source } from './customer-data-schema.ts'
 
 /**
  * What the n8n workflow "Kundendaten auslesen" answers for the example in

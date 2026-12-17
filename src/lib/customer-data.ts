@@ -3,7 +3,16 @@
  * what is still open after a person's decisions, where a quote sits in the
  * original text, and the fixed text template. No AI in here, and no React.
  */
-import type { CustomerData, Entry, Field, FieldStatus, OpenPoint, Source } from '@/lib/customer-data-schema'
+import type {
+  CustomerData,
+  Decision,
+  Decisions,
+  Entry,
+  Field,
+  FieldStatus,
+  OpenPoint,
+  Source,
+} from '@/lib/customer-data-schema'
 import { SOURCES } from '@/lib/customer-data-schema'
 import { participantsOf } from '@/lib/participants'
 
@@ -37,20 +46,8 @@ export function fieldLabel(field: Pick<Field, 'gruppe' | 'name'>): string {
 // Decisions: a person clears what the workflow marked
 // ---------------------------------------------------------------------------
 
-/**
- * What a person decided for one marked field.
- *
- * gewaehlt     picked one of the contradicting values
- * eingetragen  typed the value of a gap
- * geprueft     read the original text and confirmed the entry
- */
-export interface Decision {
-  wert: string
-  art: 'gewaehlt' | 'eingetragen' | 'geprueft'
-}
-
-/** Decisions by field key. They live in the page only; nothing is stored. */
-export type Decisions = Readonly<Record<string, Decision>>
+/** Decision and Decisions are defined next to the schema; they are re-exported here for the page. */
+export type { Decision, Decisions }
 
 /** A field as the page shows it, after the decisions. */
 export interface FieldView extends Field {

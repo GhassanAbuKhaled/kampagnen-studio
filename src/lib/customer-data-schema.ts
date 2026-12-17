@@ -76,6 +76,23 @@ export const customerDataSchema = z.object({
   quellen: z.object({ Fragebogen: z.string(), Gespräch: z.string() }),
 })
 
+/**
+ * What a person decided for one marked field.
+ *
+ * gewaehlt     picked one of the contradicting values
+ * eingetragen  typed the value of a gap
+ * geprueft     read the original text and confirmed the entry
+ */
+export const decisionSchema = z.object({
+  wert: z.string(),
+  art: z.enum(['gewaehlt', 'eingetragen', 'geprueft']),
+})
+
+export type Decision = z.infer<typeof decisionSchema>
+
+/** Decisions by field key. They are part of the handover file once the data are confirmed. */
+export type Decisions = Readonly<Record<string, Decision>>
+
 export type Entry = z.infer<typeof entrySchema>
 export type Field = z.infer<typeof fieldSchema>
 export type FieldStatus = Field['status']

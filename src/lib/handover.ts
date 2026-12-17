@@ -7,8 +7,8 @@
  * same, byte for byte, in both repositories.
  */
 import { z } from 'zod'
-import { reviewOf, type Decisions } from './customer-data'
-import { customerDataSchema, type CustomerData } from './customer-data-schema'
+import { reviewOf } from './customer-data'
+import { customerDataSchema, decisionSchema, type CustomerData, type Decisions } from './customer-data-schema'
 
 export const HANDOVER_FORMAT = 'kundendaten/v1'
 
@@ -24,11 +24,6 @@ export interface Handover {
   /** Who confirmed the data, and when (ISO date). */
   bestaetigt: { von: string; am: string }
 }
-
-const decisionSchema = z.object({
-  wert: z.string(),
-  art: z.enum(['gewaehlt', 'eingetragen', 'geprueft']),
-})
 
 export const handoverSchema = z.object({
   format: z.literal(HANDOVER_FORMAT),
