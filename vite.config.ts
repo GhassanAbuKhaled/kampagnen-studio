@@ -6,7 +6,7 @@ import { defineConfig } from 'vite'
 // https://vite.dev/config/
 export default defineConfig({
   // GitHub Pages serves the app from /<repository>/. Override with VITE_BASE if the repo is renamed.
-  base: process.env.VITE_BASE ?? '/kundendaten-check/',
+  base: process.env.VITE_BASE ?? '/kampagnen-studio/',
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: {

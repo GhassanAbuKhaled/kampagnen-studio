@@ -6,7 +6,7 @@ import { useState } from 'react'
 
 export const DEFAULT_NAME = 'Demo'
 export const NAME_MAX = 60
-export const NAME_KEY = 'kundendaten-check.name'
+export const NAME_KEY = 'kampagnen-studio.name'
 
 /** The name as it goes into the record: trimmed, at most 60 characters, "Demo" when empty. */
 export function nameOrDemo(value: string | null | undefined): string {

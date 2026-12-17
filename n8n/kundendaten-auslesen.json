@@ -277,7 +277,7 @@
     },
     {
       "parameters": {
-        "content": "## 1 · Eingang\nDie Seite „Kundendaten-Check“ schickt Fragebogen und Transkript hierher. Im Betrieb steht dazwischen eine Server-Funktion: Sie prüft Anmeldung und Rate-Limit und kennt das Secret. **Der Browser spricht nie direkt mit n8n.**\n\nOhne gültiges Secret endet der Lauf mit 401.",
+        "content": "## 1 · Eingang\nDer Tab „Onboarding“ im Kampagnen-Studio schickt Fragebogen und Transkript hierher. Im Betrieb steht dazwischen eine Server-Funktion: Sie prüft Anmeldung und Rate-Limit und kennt das Secret. **Der Browser spricht nie direkt mit n8n.**\n\nOhne gültiges Secret endet der Lauf mit 401.",
         "height": 390,
         "width": 480,
         "color": 7
@@ -325,7 +325,7 @@
     },
     {
       "parameters": {
-        "content": "## 4 · Ergebnis\nDie geprüften Daten gehen als JSON zurück an die Seite „Kundendaten-Check“. Dort klärt ein Mensch die offenen Punkte.\n\nDas Ergebnis geht in kein anderes System. n8n behält den Lauf in seiner Liste der Ausführungen.",
+        "content": "## 4 · Ergebnis\nDie geprüften Daten gehen als JSON zurück an den Tab „Onboarding“. Dort klärt ein Mensch die offenen Punkte.\n\nDas Ergebnis geht in kein anderes System. n8n behält den Lauf in seiner Liste der Ausführungen.",
         "height": 390,
         "width": 320,
         "color": 6

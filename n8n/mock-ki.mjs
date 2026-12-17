@@ -1,4 +1,4 @@
-// Kundendaten-Check: Test-Server, der die Claude-API nachahmt.
+// Kampagnen-Studio: Test-Server, der die Claude-API nachahmt.
 //
 // Damit läuft der Workflow „Kundendaten auslesen“ lokal ohne API-Schlüssel und
 // ohne Kosten, auch die Fehlerfälle. Im Modus „ok“ antwortet er mit der

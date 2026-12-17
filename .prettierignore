@@ -2,5 +2,3 @@
 n8n/*.json
 # Markdown tables stay compact instead of padded to the widest cell.
 *.md
-# Written by a test (src/lib/handover.test.ts) and compared byte for byte; Kampagnen-Studio has the same file.
-public/beispiel-kundendaten.json

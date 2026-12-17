@@ -15,7 +15,7 @@ describe('the name of the person at the screen', () => {
   })
 
   it('reads the stored name', () => {
-    expect(readName({ getItem: (key) => (key === 'kundendaten-check.name' ? 'Alex' : null) })).toBe('Alex')
+    expect(readName({ getItem: (key) => (key === 'kampagnen-studio.name' ? 'Alex' : null) })).toBe('Alex')
   })
 
   it('reads nothing when no name is stored or there is no storage', () => {

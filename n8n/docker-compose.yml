@@ -1,4 +1,4 @@
-# Kundendaten-Check: n8n lokal, nur für den Workflow „Kundendaten auslesen“.
+# Kampagnen-Studio: n8n lokal, nur für den Workflow „Kundendaten auslesen“.
 #
 #   Start:   npm run n8n:start    (wartet, bis n8n bereit ist)
 #   Import:  npm run n8n:import   (Workflow importieren und veröffentlichen)
@@ -8,7 +8,7 @@
 # Alle Geheimnisse stehen in der Datei .env neben dieser Datei (Vorlage: .env.example).
 # Die .env wird nicht ins Repository eingecheckt.
 
-name: kundendaten-check-n8n
+name: kampagnen-studio-n8n
 
 services:
   n8n:
