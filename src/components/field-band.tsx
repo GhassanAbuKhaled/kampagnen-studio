@@ -87,7 +87,7 @@ export function FieldBand({ fields, shownKey, onSelect }: FieldBandProps) {
                 <span
                   aria-hidden="true"
                   className={cn(
-                    'pointer-events-none absolute bottom-full z-20 mb-2 w-max max-w-64 rounded-lg bg-petrol-950 px-2.5 py-1.5 text-left text-xs leading-snug text-chalk opacity-0 shadow-float transition-opacity duration-100 group-hover:opacity-100 group-focus-visible:opacity-100',
+                    'pointer-events-none absolute bottom-full z-20 mb-2 w-max max-w-64 rounded-lg bg-petrol-950 px-2.5 py-1.5 text-left text-xs leading-snug text-chalk shadow-float hidden group-hover:block group-focus-visible:block',
                     align,
                   )}
                 >

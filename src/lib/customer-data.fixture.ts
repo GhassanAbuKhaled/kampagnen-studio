@@ -367,7 +367,7 @@ export const EXAMPLE_ANSWER: CustomerData = {
 /**
  * How a person clears the two open points of the example: 3.800 € (the value
  * from the call) is the salary, and the customer answered the question about
- * the shift model. The demo, the tests and the example file all use these.
+ * the shift model. The example campaign and the tests use these.
  */
 export const EXAMPLE_DECISIONS: Decisions = {
   gehalt_von: { wert: '3.800 €', art: 'gewaehlt' },

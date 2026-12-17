@@ -1,7 +1,7 @@
 /**
  * Customer data read from a questionnaire and an onboarding call: what the
- * page "Onboarding" sends, and what the n8n workflow "Kundendaten auslesen"
- * answers with. One definition for the page and the tests of the n8n workflow.
+ * n8n workflow "Kundendaten auslesen" answers with. One definition for the
+ * page, its recorded run and the tests of the n8n workflow.
  *
  * The field names are German because the workflow and the page are.
  */
@@ -10,23 +10,6 @@ import { z } from 'zod'
 /** The two texts the workflow reads. Every entry names one of them as its source. */
 export const SOURCES = ['Fragebogen', 'Gespräch'] as const
 export type Source = (typeof SOURCES)[number]
-
-/** Same limit as the workflow: it cuts each text after this many characters. */
-export const MAX_TEXT_LENGTH = 20_000
-
-const text = (name: string) =>
-  z
-    .string({ error: `Bitte den Text für „${name}“ einfügen.` })
-    .trim()
-    .min(1, `Bitte den Text für „${name}“ einfügen.`)
-    .max(MAX_TEXT_LENGTH, `Der Text für „${name}“ ist zu lang (höchstens 20.000 Zeichen).`)
-
-/** What the page sends. */
-export const onboardingTextsSchema = z.object({
-  fragebogen: text('Fragebogen'),
-  transkript: text('Transkript'),
-})
-export type OnboardingTexts = z.infer<typeof onboardingTextsSchema>
 
 /** One statement about a field: the value, where it comes from, and the quote that proves it. */
 const entrySchema = z.object({
@@ -90,7 +73,7 @@ export const decisionSchema = z.object({
 
 export type Decision = z.infer<typeof decisionSchema>
 
-/** Decisions by field key. They are part of the handover file once the data are confirmed. */
+/** Decisions by field key. Confirming stores them in the campaign record. */
 export type Decisions = Readonly<Record<string, Decision>>
 
 export type Entry = z.infer<typeof entrySchema>

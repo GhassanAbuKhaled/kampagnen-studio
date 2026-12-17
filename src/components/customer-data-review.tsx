@@ -316,8 +316,10 @@ export function CustomerDataReview({ data, action, onConfirm }: ReviewProps) {
           </p>
           {onConfirm && (
             <div className="flex flex-col gap-1.5 lg:items-end">
+              {/* On a very narrow phone the label may wrap, instead of widening the page. */}
               <Button
                 size="lg"
+                className="h-auto min-h-12 max-w-full py-2.5 whitespace-normal"
                 disabled={!review.ready}
                 aria-describedby={review.ready ? undefined : 'confirm-hint'}
                 onClick={() => onConfirm(decisions)}

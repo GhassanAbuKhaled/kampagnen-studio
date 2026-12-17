@@ -1,9 +1,10 @@
 import { RotateCcwIcon } from 'lucide-react'
 import { useNavigate } from 'react-router'
+import { toast } from 'sonner'
 import { CustomerDataReview } from '@/components/customer-data-review'
 import { Button } from '@/components/ui/button'
 import { createCampaign } from '@/lib/campaign/record'
-import { saveCampaign } from '@/lib/campaign/store'
+import { NOT_SAVED, saveCampaign } from '@/lib/campaign/store'
 import type { CustomerData, Decisions } from '@/lib/customer-data-schema'
 import { nameOrDemo } from '@/lib/demo-name'
 
@@ -18,7 +19,10 @@ export function ReviewStage({ data, name, onRestart }: { data: CustomerData; nam
   /** Step 3 is confirmed: one campaign record holds the data, the decisions and who confirmed them. */
   function confirm(decisions: Decisions) {
     const campaign = createCampaign(data, decisions, nameOrDemo(name))
-    saveCampaign(campaign)
+    if (!saveCampaign(campaign)) {
+      toast.error(NOT_SAVED)
+      return
+    }
     navigate(`/kampagne/${campaign.id}`, { state: { neu: true } })
   }
 

@@ -6,6 +6,7 @@ import { RunLog } from '@/components/run-log'
 import { Button } from '@/components/ui/button'
 import { Textarea } from '@/components/ui/textarea'
 import type { CustomerData } from '@/lib/customer-data-schema'
+import { REPO_URL } from '@/lib/links'
 import { EXAMPLE_FRAGEBOGEN, EXAMPLE_TRANSKRIPT } from '@/lib/onboarding-example'
 
 const loadReviewStage = () => import('./review-stage')
@@ -84,7 +85,16 @@ export function OnboardingPage() {
         </div>
         <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted-foreground">
           Die Demo spielt einen echten Lauf des n8n-Workflows ab, aufgezeichnet mit genau diesen Texten. Deshalb lassen
-          sich die Texte hier nicht ändern. Eigene Texte: Workflow lokal starten (siehe README).
+          sich die Texte hier nicht ändern. Eigene Texte: Workflow lokal starten, siehe{' '}
+          <a
+            href={`${REPO_URL}#den-n8n-workflow-laufen-lassen`}
+            target="_blank"
+            rel="noreferrer"
+            className="focus-ring rounded-sm font-medium text-foreground underline underline-offset-4"
+          >
+            README
+          </a>
+          .
         </p>
 
         <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">

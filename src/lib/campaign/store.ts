@@ -12,12 +12,25 @@ const CHANGED = 'kampagnen-geaendert'
 
 type Records = Record<string, Kampagne>
 
+/** What the page says when saveCampaign returns false. */
+export const NOT_SAVED =
+  'Dieser Browser speichert keine Daten. Bitte Website-Daten für diese Seite erlauben und noch einmal versuchen.'
+
 let cachedRaw: string | null = null
 let cached: Records = {}
 
+/** The stored text, or null when there is none or the browser blocks storage (reading localStorage then throws). */
+function readRaw(): string | null {
+  try {
+    return typeof localStorage === 'undefined' ? null : localStorage.getItem(KEY)
+  } catch {
+    return null
+  }
+}
+
 /** Parses only when the stored text changed, so React gets the same object back. */
 function readAll(): Records {
-  const raw = typeof localStorage === 'undefined' ? null : localStorage.getItem(KEY)
+  const raw = readRaw()
   if (raw !== cachedRaw) {
     cachedRaw = raw
     try {
@@ -29,10 +42,16 @@ function readAll(): Records {
   return cached
 }
 
-function writeAll(records: Records) {
-  localStorage.setItem(KEY, JSON.stringify(records))
+/** False when the browser blocks storage or it is full: then nothing was saved. */
+function writeAll(records: Records): boolean {
+  try {
+    localStorage.setItem(KEY, JSON.stringify(records))
+  } catch {
+    return false
+  }
   // Other tabs and the preview frame hear the "storage" event; this page hears its own.
   window.dispatchEvent(new Event(CHANGED))
+  return true
 }
 
 export function getCampaign(id: string): Kampagne | null {
@@ -43,13 +62,14 @@ export function latestCampaign(): Kampagne | null {
   return Object.values(readAll()).sort((a, b) => b.erstelltAm.localeCompare(a.erstelltAm))[0] ?? null
 }
 
-export function saveCampaign(campaign: Kampagne) {
-  writeAll({ ...readAll(), [campaign.id]: campaign })
+/** True when the record is saved; false when the browser does not store data. */
+export function saveCampaign(campaign: Kampagne): boolean {
+  return writeAll({ ...readAll(), [campaign.id]: campaign })
 }
 
-export function updateCampaign(id: string, change: (campaign: Kampagne) => Kampagne) {
+export function updateCampaign(id: string, change: (campaign: Kampagne) => Kampagne): boolean {
   const current = getCampaign(id)
-  if (current) saveCampaign(change(current))
+  return current ? saveCampaign(change(current)) : false
 }
 
 function subscribe(onChange: () => void) {

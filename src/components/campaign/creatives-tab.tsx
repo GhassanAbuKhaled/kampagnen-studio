@@ -46,7 +46,7 @@ export function CreativesTab({ kampagne, locked, fresh }: { kampagne: Kampagne; 
   // The three formats of a tab share one height and fill the column, up to 300 px high.
   const [rowRef, rowWidth] = useWidth<HTMLDivElement>()
   const ratios = FORMATS.reduce((sum, format) => sum + format.width / format.height, 0)
-  const height = Math.max(120, Math.min(300, Math.floor((rowWidth - GAP * (FORMATS.length - 1)) / ratios)))
+  const height = Math.max(80, Math.min(300, Math.floor((rowWidth - GAP * (FORMATS.length - 1)) / ratios)))
   const roomy = height >= 220
   const picked = new Set(kampagne.auswahl.creatives)
 

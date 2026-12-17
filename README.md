@@ -112,9 +112,10 @@ Ohne den Onboarding-Schritt: Der Tab „Kampagne“ bietet „Mit Beispieldaten
 
 | Teil | Wo | Was |
 | --- | --- | --- |
-| Aufgezeichneter Lauf | [`src/lib/replay.ts`](src/lib/replay.ts), [`src/lib/customer-data.fixture.ts`](src/lib/customer-data.fixture.ts) | Die Antwort eines echten Laufs des Workflows. Der Button „Aufgezeichneter Lauf“ spielt sie nach etwa 5 Sekunden ab. |
+| Aufgezeichneter Lauf | [`src/lib/replay.ts`](src/lib/replay.ts), [`src/lib/customer-data.fixture.ts`](src/lib/customer-data.fixture.ts) | Die Antwort eines echten Laufs des Workflows. „Kundendaten auslesen“ spielt sie nach etwa 5 Sekunden ab, die Seite zeigt dabei „Aufgezeichneter Lauf“. |
 | n8n-Workflow | [`n8n/kundendaten-auslesen.json`](n8n/kundendaten-auslesen.json) | Webhook mit Geheimnis, Claude liest aus, Code-Knoten prüfen die Antwort. Notizen im Workflow erklären jeden Schritt. |
-| Prüfungen in Code | [`src/lib/customer-data.ts`](src/lib/customer-data.ts), [`src/lib/campaign/`](src/lib/campaign/) | Zitate suchen, Widersprüche und Lücken finden, Texte bauen, Freigabe prüfen. Mit zod geprüft, mit Vitest getestet. |
+| Prüfungen im Workflow | Code-Knoten in [`n8n/kundendaten-auslesen.json`](n8n/kundendaten-auslesen.json) | Antwort der KI auf ihre Form prüfen, jedes Zitat im Originaltext suchen, Widersprüche und Lücken finden. |
+| Prüfungen auf der Seite | [`src/lib/customer-data.ts`](src/lib/customer-data.ts), [`src/lib/campaign/`](src/lib/campaign/) | Was nach den Entscheidungen noch offen ist, Belegstellen markieren, Rückfrage an den Kunden, Texte bauen, Freigabe prüfen. Mit Vitest getestet. |
 | Kampagnen-Datensatz | [`src/lib/campaign/store.ts`](src/lib/campaign/store.ts) | Liegt im `localStorage` des Browsers: Daten, Entscheidungen, wer bestätigt hat, Auswahl, Testbewerbungen, Freigabe, Verlauf. So lesen Studio und Landingpage im eigenen Tab denselben Datensatz. |
 | Landingpage | [`landingpage.html`](landingpage.html), [`src/landing/`](src/landing/) | Eigenes kleines Bundle ohne Router und ohne zod. |
 
@@ -153,12 +154,14 @@ npm run n8n:lauf       # schickt die Beispieltexte und zeigt das Ergebnis
 ```
 
 `npm run n8n:mock-ki -- ungueltig` (oder `einmal-ungueltig`, `ablehnung`,
-`fehler`) spielt die Fehlerfälle durch. Mit eigenen Texten:
-`node scripts/lauf.mjs fragebogen.txt transkript.txt`.
+`fehler`) spielt die Fehlerfälle durch.
 
-Mit echter KI: `ANTHROPIC_API_KEY` aus der Claude Console eintragen und
-`ANTHROPIC_BASE_URL` auf `https://api.anthropic.com` lassen. Dann kostet jeder
-Lauf Geld nach Verbrauch.
+Eigene Texte brauchen die echte KI: Die Test-KI antwortet immer mit der
+Antwort zum Beispiel, bei eigenen Texten fände der Workflow deren Zitate nicht.
+Dazu `ANTHROPIC_API_KEY` aus der Claude Console eintragen,
+`ANTHROPIC_BASE_URL` auf `https://api.anthropic.com` setzen und n8n neu
+starten (`npm run n8n:start`). Dann kostet jeder Lauf Geld nach Verbrauch:
+`node scripts/lauf.mjs fragebogen.txt transkript.txt`.
 
 Stoppen: `npm run n8n:stop`.
 

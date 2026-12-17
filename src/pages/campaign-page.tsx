@@ -11,7 +11,7 @@ import type { ShellContext } from '@/components/app-shell'
 import { approvalChecks, dateText } from '@/lib/campaign/approval'
 import { exampleCampaign } from '@/lib/campaign/example'
 import { STATUS_TEXT } from '@/lib/campaign/record'
-import { saveCampaign, useCampaign } from '@/lib/campaign/store'
+import { NOT_SAVED, saveCampaign, useCampaign } from '@/lib/campaign/store'
 import { nameOrDemo } from '@/lib/demo-name'
 
 const VIEWS = [
@@ -38,7 +38,10 @@ function NoCampaign() {
           variant="outline"
           onClick={() => {
             const example = exampleCampaign()
-            saveCampaign(example)
+            if (!saveCampaign(example)) {
+              toast.error(NOT_SAVED)
+              return
+            }
             navigate(`/kampagne/${example.id}`, { state: { neu: true } })
           }}
         >
